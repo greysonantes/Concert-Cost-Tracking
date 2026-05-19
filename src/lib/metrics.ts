@@ -1,5 +1,5 @@
-import type { Concert, EventType } from "./types";
-import { COST_FIELDS, eventTypeLabel } from "./types";
+import type { Concert, EventType, MusicGenre } from "./types";
+import { COST_FIELDS, eventTypeLabel, genreLabel } from "./types";
 
 export function totalCost(c: Concert): number {
   return (
@@ -107,6 +107,33 @@ export function eventTypeSpendingTotals(concerts: Concert[]): CategoryTotal[] {
   return (["not_festival", "festival"] as const).map((eventType) => ({
     name: eventTypeLabel(eventType),
     value: sums[eventType],
+  }));
+}
+
+export function genreSpendingTotals(concerts: Concert[]): CategoryTotal[] {
+  if (concerts.length === 0) return [];
+
+  const sums: Record<MusicGenre, number> = {
+    country: 0,
+    rap: 0,
+    rock: 0,
+    other: 0,
+  };
+
+  for (const concert of concerts) {
+    const genre: MusicGenre =
+      concert.genre === "country" ||
+      concert.genre === "rap" ||
+      concert.genre === "rock" ||
+      concert.genre === "other"
+        ? concert.genre
+        : "other";
+    sums[genre] += totalCost(concert);
+  }
+
+  return (["country", "rap", "rock", "other"] as const).map((genre) => ({
+    name: genreLabel(genre),
+    value: sums[genre],
   }));
 }
 

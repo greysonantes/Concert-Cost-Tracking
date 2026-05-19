@@ -2,6 +2,7 @@ import { LayoutDashboard, Music2 } from "lucide-react";
 import { DashboardCharts } from "@/components/DashboardCharts";
 import { DashboardStats } from "@/components/DashboardStats";
 import { EventTypeSpendingChart } from "@/components/EventTypeSpendingChart";
+import { GenreSpendingChart } from "@/components/GenreSpendingChart";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { getUserConcerts } from "@/lib/concerts";
@@ -51,6 +52,7 @@ export default async function DashboardPage() {
         <>
           <DashboardStats concerts={concerts} />
           <EventTypeSpendingChart concerts={concerts} />
+          <GenreSpendingChart concerts={concerts} />
           <DashboardCharts concerts={concerts} />
         </>
       )}

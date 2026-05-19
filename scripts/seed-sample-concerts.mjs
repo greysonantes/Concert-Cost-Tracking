@@ -358,7 +358,13 @@ if (!user) {
 
 function enrichSample(concert) {
   const festivals = new Set(["Bonnaroo Friday", "Summer Jam Fest"]);
-  const country = new Set(["Southern Soul Showcase", "Fall Country Night"]);
+  const country = new Set([
+    "Southern Soul Showcase",
+    "Fall Country Night",
+    "Eras Tour Night 1",
+    "Summer Jam Fest",
+    "Bonnaroo Friday",
+  ]);
   const rap = new Set(["Hip-Hop Live", "New Year Arena Bash"]);
   const rock = new Set([
     "Punk in the Pit",

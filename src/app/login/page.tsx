@@ -18,6 +18,9 @@ export default function LoginPage() {
         <SupabaseConfigCheck />
         <LoginAuthCard />
       </main>
+      <p className="relative z-10 pb-4 text-center text-xs text-base-content/50">
+        Production build includes festival charts and top navigation tabs.
+      </p>
     </div>
   );
 }

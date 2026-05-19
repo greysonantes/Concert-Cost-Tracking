@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { friendlyAuthError } from "@/lib/errors";
 import { FormField } from "./FormField";
@@ -9,7 +8,6 @@ import { toast } from "sonner";
 import { FeedbackAlert } from "./FeedbackAlert";
 
 export function AuthForm() {
-  const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,6 +16,21 @@ export function AuthForm() {
     type: "error" | "success";
     text: string;
   } | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const authError = params.get("auth_error");
+    if (!authError) return;
+
+    const friendly =
+      authError === "config"
+        ? "Supabase is not configured on the server. Check Vercel environment variables."
+        : authError === "missing_code"
+          ? "Sign-in link was invalid or expired. Try logging in again."
+          : decodeURIComponent(authError);
+
+    setMessage({ type: "error", text: friendlyAuthError(friendly) });
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -40,7 +53,7 @@ export function AuthForm() {
     }
 
     if (mode === "signup") {
-      const { error } = await supabase.auth.signUp({ email, password });
+      const { data, error } = await supabase.auth.signUp({ email, password });
       setLoading(false);
       if (error) {
         setMessage({
@@ -49,6 +62,12 @@ export function AuthForm() {
         });
         return;
       }
+
+      if (data.session) {
+        window.location.assign("/dashboard");
+        return;
+      }
+
       toast.success("Account created!", {
         description:
           "Check your email if confirmation is required, then log in.",
@@ -66,8 +85,8 @@ export function AuthForm() {
       });
       return;
     }
-    router.push("/dashboard");
-    router.refresh();
+
+    window.location.assign("/dashboard");
   }
 
   return (

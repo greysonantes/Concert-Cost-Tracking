@@ -3,7 +3,7 @@ import { loadEnvConfig } from "@next/env";
 import { existsSync, readFileSync } from "fs";
 import { join } from "path";
 
-// Load .env.* first, then let .env.local override shell placeholders (e.g. from CI/test).
+// Load .env.local for local dev; prefer .env.local over shell placeholders.
 loadEnvConfig(process.cwd());
 
 const SUPABASE_ENV_KEYS = [
@@ -40,14 +40,7 @@ for (const key of SUPABASE_ENV_KEYS) {
   if (value) process.env[key] = value;
 }
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
-
 const nextConfig: NextConfig = {
-  env: {
-    NEXT_PUBLIC_SUPABASE_URL: supabaseUrl,
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: supabaseAnonKey,
-  },
   typescript: {
     ignoreBuildErrors: true,
   },
